@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>InmunoLab | Sistema Inmunológico</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f4fbff;
+            color: #1d3557;
+        }
+
+        /* ---------- NAVEGACIÓN ---------- */
+
+        header {
+            background: white;
+            width: 100%;
+            position: fixed;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: auto;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 25px;
+            font-weight: bold;
+            color: #0077b6;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00b4d8, #0077b6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 23px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #1d3557;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #00a8cc;
+        }
+
+
+        /* ---------- INICIO ---------- */
+
+        .inicio {
+            min-height: 100vh;
+            padding: 140px 10% 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            background: linear-gradient(135deg, #e8f9ff, #ffffff);
+        }
+
+        .inicio-texto {
+            max-width: 600px;
+        }
+
+        .inicio-texto h1 {
+            font-size: 55px;
+            color: #0077b6;
+            margin-bottom: 20px;
+        }
+
+        .inicio-texto h2 {
+            font-size: 28px;
+            color: #023e8a;
+            margin-bottom: 20px;
+        }
+
+        .inicio-texto p {
+            font-size: 18px;
+            line-height: 1.7;
+            color: #4a6072;
+            margin-bottom: 30px;
+        }
+
+        .boton {
+            display: inline-block;
+            padding: 14px 28px;
+            background: #0077b6;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .boton:hover {
+            background: #023e8a;
+            transform: translateY(-3px);
+        }
+
+        .imagen-inicio {
+            width: 420px;
+            height: 420px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #90e0ef, #0077b6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            padding: 50px;
+            box-shadow: 0 15px 35px rgba(0,119,182,0.25);
+        }
+
+        .imagen-inicio div {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+
+        /* ---------- SECCIONES ---------- */
+
+        section {
+            padding: 90px 10%;
+        }
+
+        .titulo {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .titulo h2 {
+            font-size: 38px;
+            color: #0077b6;
+            margin-bottom: 10px;
+        }
+
+        .titulo p {
+            color: #607d8b;
+            font-size: 17px;
+        }
+
+
+        /* ---------- MISIÓN Y VALORES ---------- */
+
+        .mision {
+            background: white;
+        }
+
+        .contenedor-mision {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .tarjeta {
+            background: #f1fbff;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid #d8f3fa;
+            transition: 0.3s;
+        }
+
+        .tarjeta:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0,119,182,0.15);
+        }
+
+        .tarjeta .icono {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .tarjeta h3 {
+            color: #0077b6;
+            margin-bottom: 15px;
+            font-size: 23px;
+        }
+
+        .tarjeta p {
+            line-height: 1.6;
+            color: #526777;
+        }
+
+
+        /* ---------- SERVICIOS ---------- */
+
+        .servicios {
+            background: #e8f9ff;
+        }
+
+        .servicios-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .servicio {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 18px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .servicio:hover {
+            transform: scale(1.04);
+        }
+
+        .servicio h3 {
+            color: #0077b6;
+            margin: 15px 0;
+        }
+
+        .servicio p {
+            color: #607d8b;
+            line-height: 1.5;
+        }
+
+
+        /* ---------- EQUIPO ---------- */
+
+        .equipo {
+            background: white;
+        }
+
+        .equipo-grid {
+            display: flex;
+            justify-content: center;
+        }
+
+        .persona {
+            background: #f4fbff;
+            padding: 30px;
+            text-align: center;
+            border-radius: 20px;
+            max-width: 400px;
+            width: 100%;
+        }
+
+    .foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.persona h3 {
+    color: #0077b6;
+    margin-bottom: 8px;
+}
+
+   
+        }
+
+        .persona p {
+            color: #607d8b;
+            line-height: 1.6;
+        }
+
+
+        /* ---------- CONTACTO ---------- */
+
+        .contacto {
+            background: linear-gradient(135deg, #0077b6, #023e8a);
+            color: white;
+        }
+
+        .contacto .titulo h2 {
+            color: white;
+        }
+
+        .contacto .titulo p {
+            color: #dff8ff;
+        }
+
+        .contacto-contenedor {
+            max-width: 800px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .informacion {
+            background: rgba(255,255,255,0.12);
+            padding: 30px;
+            border-radius: 20px;
+        }
+
+        .informacion h3 {
+            margin-bottom: 20px;
+        }
+
+        .informacion p {
+            margin: 15px 0;
+        }
+
+        form {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+        }
+
+        form input,
+        form textarea {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 15px;
+            border: 1px solid #cceaf2;
+            border-radius: 10px;
+            outline: none;
+            font-family: Arial;
+        }
+
+        form textarea {
+            height: 120px;
+            resize: none;
+        }
+
+        form button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 25px;
+            background: #0077b6;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        form button:hover {
+            background: #023e8a;
+        }
+
+
+        /* ---------- FOOTER ---------- */
+
+        footer {
+            background: #012a4a;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+
+        /* ---------- RESPONSIVE ---------- */
+
+        @media (max-width: 900px) {
+
+            nav ul {
+                gap: 10px;
+            }
+
+            .inicio {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .imagen-inicio {
+                width: 300px;
+                height: 300px;
+            }
+
+            .contenedor-mision,
+            .servicios-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contacto-contenedor {
+                grid-template-columns: 1fr;
+            }
+        }
+
+
+        @media (max-width: 600px) {
+
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .inicio-texto h1 {
+                font-size: 40px;
+            }
+
+            section {
+                padding: 70px 6%;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+    <!-- NAVEGACIÓN -->
+
+    <header>
+
+        <nav>
+
+            <div class="logo">
+
+                <div class="logo-icon">
+                    🧬
+                </div>
+
+                InmunoLab
+
+            </div>
+
+
+            <ul>
+
+                <li>
+                    <a href="#inicio">Inicio</a>
+                </li>
+
+                <li>
+                    <a href="#mision">Misión</a>
+                </li>
+
+                <li>
+                    <a href="#servicios">Servicios</a>
+                </li>
+
+                <li>
+                    <a href="#equipo">Equipo</a>
+                </li>
+
+                <li>
+                    <a href="#contacto">Contacto</a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- INICIO -->
+
+    <section class="inicio" id="inicio">
+
+        <div class="inicio-texto">
+
+            <h1>
+                InmunoLab
+            </h1>
+
+            <h2>
+                Conociendo y cuidando nuestro sistema inmunológico
+            </h2>
+
+            <p>
+                Bienvenidos a InmunoLab, un espacio educativo dedicado
+                a conocer el funcionamiento del sistema inmunológico,
+                sus componentes y la importancia que tiene para proteger
+                nuestro organismo.
+            </p>
+
+            <a href="#servicios" class="boton">
+                Conocer más
+            </a>
+
+        </div>
+
+
+        <div class="imagen-inicio">
+
+            <div>
+
+                🛡️
+
+                <br><br>
+
+                SISTEMA
+
+                <br>
+
+                INMUNOLÓGICO
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- MISIÓN, VISIÓN Y VALORES -->
+
+    <section class="mision" id="mision">
+
+        <div class="titulo">
+
+            <h2>
+                Misión, Visión y Valores
+            </h2>
+
+            <p>
+                Nuestro compromiso con la educación y el conocimiento científico.
+            </p>
+
+        </div>
+
+
+        <div class="contenedor-mision">
+
+
+            <div class="tarjeta">
+
+                <div class="icono">
+                    🎯
+                </div>
+
+                <h3>
+                    Misión
+                </h3>
+
+                <p>
+                    Brindar información clara y educativa sobre el sistema
+                    inmunológico, promoviendo el conocimiento y el cuidado
+                    de la salud.
+                </p>
+
+            </div>
+
+
+
+            <div class="tarjeta">
+
+                <div class="icono">
+                    🔬
+                </div>
+
+                <h3>
+                    Visión
+                </h3>
+
+                <p>
+                    Ser un espacio educativo de referencia para aprender
+                    de manera sencilla sobre las defensas del organismo
+                    y su importancia.
+                </p>
+
+            </div>
+
+
+
+            <div class="tarjeta">
+
+                <div class="icono">
+                    💙
+                </div>
+
+                <h3>
+                    Valores
+                </h3>
+
+                <p>
+                    Responsabilidad, respeto, compromiso, curiosidad
+                    científica y promoción de una vida saludable.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- SERVICIOS -->
+
+    <section class="servicios" id="servicios">
+
+        <div class="titulo">
+
+            <h2>
+                ¿Qué encontrarás aquí?
+            </h2>
+
+            <p>
+                Explora información básica sobre el sistema inmunológico.
+            </p>
+
+        </div>
+
+
+        <div class="servicios-grid">
+
+
+            <div class="servicio">
+
+                <div class="icono">
+                    🧬
+                </div>
+
+                <h3>
+                    Células Inmunitarias
+                </h3>
+
+                <p>
+                    Conoce los diferentes tipos de células que participan
+                    en la defensa de nuestro organismo.
+                </p>
+
+            </div>
+
+
+
+            <div class="servicio">
+
+                <div class="icono">
+                    🛡️
+                </div>
+
+                <h3>
+                    Defensas del cuerpo
+                </h3>
+
+                <p>
+                    Aprende cómo el organismo reconoce y combate
+                    diferentes agentes que pueden causar enfermedades.
+                </p>
+
+            </div>
+
+
+
+            <div class="servicio">
+
+                <div class="icono">
+                    🦠
+                </div>
+
+                <h3>
+                    Enfermedades
+                </h3>
+
+                <p>
+                    Información educativa sobre algunas enfermedades
+                    relacionadas con el sistema inmunológico.
+                </p>
+
+            </div>
+
+
+
+            <div class="servicio">
+
+                <div class="icono">
+                    💉
+                </div>
+
+                <h3>
+                    Vacunas
+                </h3>
+
+                <p>
+                    Descubre de manera sencilla cómo las vacunas ayudan
+                    al sistema inmunológico a desarrollar defensas.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- EQUIPO -->
+
+    <section class="equipo" id="equipo">
+
+        <div class="titulo">
+
+            <h2>
+                Nuestro Equipo
+            </h2>
+
+            <p>
+                Una persona comprometida con la educación y la salud.
+            </p>
+
+        </div>
+
+
+        <div class="equipo-grid">
+
+            <div class="persona">
+
+                <div class="foto">
+                    <img src="20250105_184002.jpg"
+                </div>
+
+                <h3>
+                    Investigadora y Creadora de InmunoLab
+                </h3>
+
+                <p>
+                    Encargada de investigar, organizar y presentar
+                    información educativa sobre el sistema inmunológico
+                    de manera clara y sencilla.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- CONTACTO -->
+
+    <section class="contacto" id="contacto">
+
+        <div class="titulo">
+
+            <h2>
+                Contáctanos
+            </h2>
+
+            <p>
+                ¿Tienes alguna pregunta? Escríbenos.
+            </p>
+
+        </div>
+
+
+        <div class="contacto-contenedor">
+
+
+            <div class="informacion">
+
+                <h3>
+                    Información de contacto
+                </h3>
+
+                <p>
+                    📧 Email: inmunolab@gmail.com
+                </p>
+
+                <p>
+                    📱 Teléfono: +503 0000-0000
+                </p>
+
+                <p>
+                    📍 Ubicación: San Salvador, El Salvador
+                </p>
+
+                <p>
+                    🧬 InmunoLab es un sitio web educativo
+                    dedicado al conocimiento del sistema inmunológico.
+                </p>
+
+            </div>
+
+
+
+            <form>
+
+                <input
+                    type="text"
+                    placeholder="Tu nombre"
+                    required
+                >
+
+                <input
+                    type="email"
+                    placeholder="Tu correo electrónico"
+                    required
+                >
+
+                <textarea
+                    placeholder="Escribe tu mensaje..."
+                ></textarea>
+
+                <button type="submit">
+                    Enviar mensaje
+                </button>
+
+            </form>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            © 2026 InmunoLab | Sistema Inmunológico
+        </p>
+
+        <p>
+            Sitio web educativo
+        </p>
+
+    </footer>
+
+
+</body>
+</html>
